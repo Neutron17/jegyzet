@@ -1,2 +1,42 @@
 \chapter{Sorozatok}
 
+\dfn{Sorozat} {
+	A \textbf{sorozat} egy olyan függvény, aminek az értelmezési tartománya $\NN$
+}
+\jel{}{
+	$a: \NN\to\KK$ sorozatra az $a_n := a(n)$ jelölést használjuk.
+}
+
+\dfn{Sorozat határérték} {
+	\begin{enumerate}
+		\item $A\in\RR$ az $a: \NN\to\RR$ sorozat határértéke, ha:
+			$$\forall \varepsilon\in\RR^+, \exists N(\varepsilon )\in\NN: \forall n\in\NN, n>N: |a_n - A| < \varepsilon$$
+		\item $a_n$ sorozat határértéke $\infty$, ha
+			$$\forall K\in\RR^+: \exists N(K)\in\NN: \forall n>N : a_n > K$$
+		\item $a_n$ sorozat határértéke $-\infty$, ha
+			$$\forall K\in\RR^+: \exists N(K)\in\NN: \forall n>N : a_n < -K$$
+		\item $a_n$ konvergens, ha létezik véges határértéke
+		\item $a_n$ divergens, ha nem konvergens
+	\end{enumerate}
+
+}
+
+\thm{Ha $a_n$ konvergens, akkor korlátos}{}
+\thm{Ha $a_n$ korlátos és monoton, akkor konvergens}{}
+
+\thm{Rendőr-elv} {
+	Legyenek $a_n$, $b_n$ és $c_n$ sorozatok
+	Ha $\forall n: a_n \leq b_n \leq c_n$, és
+	$$\lim_{n\to\infty} a_n = A = \lim_{n\to\infty} c_n$$
+	akkor $\lim b_n = A$
+}
+
+\dfn{} {
+	\begin{enumerate}
+		\item Limes inferior
+			$$\liminf_{n\to\infty} a_n := \lim_{n\to\infty} \lt(\inf_{m\geq n} a_n\rt)$$
+		\item Limes superior
+			$$\limsup_{n\to\infty} a_n := \lim_{n\to\infty} \lt(\sup_{m\geq n} a_n\rt)$$
+	\end{enumerate}
+}
+
