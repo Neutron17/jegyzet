@@ -694,136 +694,155 @@
 %	\@starttoc{toc}}
 %\makeatother
 
+\usepackage[dvipsnames]{xcolor}
+
 \newcommand{\mytitlea}[4]{
 	\begin{tikzpicture}[remember picture,overlay]
 		%%%%%%%%%%%%%%%%%%%% Background %%%%%%%%%%%%%%%%%%%%%%%%
-		\fill[orange] (current page.south west) rectangle (current page.north east);
-		
-		
-		
-		
+		\fill[red!75!black] (current page.south west) rectangle (current page.north east);
+
 		%%%%%%%%%%%%%%%%%%%% Background Polygon %%%%%%%%%%%%%%%%%%%%
-		
 		\foreach \i in {2.5,...,22}
 		{
-			\node[rounded corners,orange!60,draw,regular polygon,regular polygon sides=6, minimum size=\i cm,ultra thick] at ($(current page.west)+(2.5,-5)$) {} ;
+			\node[rounded corners,orange!75!yellow,draw,regular polygon,
+			regular polygon sides=6, minimum size=\i cm,ultra thick]
+			at ($(current page.west)+(2.5,-5)$) {} ;
 		}
-		
+
 		\foreach \i in {0.5,...,22}
 		{
-			\node[rounded corners,orange!60,draw,regular polygon,regular polygon sides=6, minimum size=\i cm,ultra thick] at ($(current page.north west)+(2.5,0)$) {} ;
+			\node[rounded corners,yellow!80!orange,draw,regular polygon,
+			regular polygon sides=6, minimum size=\i cm,ultra thick]
+			at ($(current page.north west)+(2.5,0)$) {} ;
 		}
-		
+
 		\foreach \i in {0.5,...,22}
 		{
-			\node[rounded corners,orange!90,draw,regular polygon,regular polygon sides=6, minimum size=\i cm,ultra thick] at ($(current page.north east)+(0,-9.5)$) {} ;
+			\node[rounded corners,red!65!orange,draw,regular polygon,
+			regular polygon sides=6, minimum size=\i cm,ultra thick]
+			at ($(current page.north east)+(0,-9.5)$) {} ;
 		}
-		
-		
+
 		\foreach \i in {21,...,6}
 		{
-			\node[orange!85,rounded corners,draw,regular polygon,regular polygon sides=6, minimum size=\i cm,ultra thick] at ($(current page.south east)+(-0.2,-0.45)$) {} ;
+			\node[orange!85!yellow,rounded corners,draw,regular polygon,
+			regular polygon sides=6, minimum size=\i cm,ultra thick]
+			at ($(current page.south east)+(-0.2,-0.45)$) {} ;
 		}
-		
-		
-		%%%%%%%%%%%%%%%%%%%% Title of the Report %%%%%%%%%%%%%%%%%%%% 
-		\node[left,black,minimum width=0.625*\paperwidth,minimum height=3cm, rounded corners] at ($(current page.north east)+(0,-9.5)$)
+
+		%%%%%%%%%%%%%%%%%%%% Title of the Report %%%%%%%%%%%%%%%%%%%%
+		\node[left,text=white,minimum width=0.625*\paperwidth,
+		minimum height=3cm, rounded corners]
+		at ($(current page.north east)+(0,-9.5)$)
 		{
 			{\fontsize{25}{30} \selectfont \bfseries #1}
 		};
-		
-		%%%%%%%%%%%%%%%%%%%% Subtitle %%%%%%%%%%%%%%%%%%%% 
-		\node[left,black,minimum width=0.625*\paperwidth,minimum height=2cm, rounded corners] at ($(current page.north east)+(0,-11)$)
+
+		%%%%%%%%%%%%%%%%%%%% Subtitle %%%%%%%%%%%%%%%%%%%%
+		\node[left,text=yellow!25,minimum width=0.625*\paperwidth,
+		minimum height=2cm, rounded corners]
+		at ($(current page.north east)+(0,-11)$)
 		{
 			{\huge \textit{#2}}
 		};
-		
-		%%%%%%%%%%%%%%%%%%%% Author Name %%%%%%%%%%%%%%%%%%%% 
-		\node[left,black,minimum width=0.625*\paperwidth,minimum height=2cm, rounded corners] at ($(current page.north east)+(0,-13)$)
+
+		%%%%%%%%%%%%%%%%%%%% Author Name %%%%%%%%%%%%%%%%%%%%
+		\node[left,text=white,minimum width=0.625*\paperwidth,
+		minimum height=2cm, rounded corners]
+		at ($(current page.north east)+(0,-13)$)
 		{
 			{\Large \textsc{#3}}
 		};
-		
-		%%%%%%%%%%%%%%%%%%%% Year %%%%%%%%%%%%%%%%%%%% 
-		\node[rounded corners,fill=orange!70,text =black,regular polygon,regular polygon sides=6, minimum size=2.5 cm,inner sep=0,ultra thick] at ($(current page.west)+(2.5,-5)$) {\LARGE \bfseries #4};
-		
+
+		%%%%%%%%%%%%%%%%%%%% Year %%%%%%%%%%%%%%%%%%%%
+		\node[rounded corners,fill=yellow!75!orange,text=red!75!black,
+		regular polygon,regular polygon sides=6,
+		minimum size=2.5 cm,inner sep=0,ultra thick]
+		at ($(current page.west)+(2.5,-5)$)
+		{\LARGE \bfseries #4};
+
 	\end{tikzpicture}
 }
-\newcommand{\mytitleb}[4]{\begin{tikzpicture}[overlay,remember picture]
-		
-		% Background color
-		\fill[
-		black!2]
+
+
+\newcommand{\mytitleb}[4]{
+	\begin{tikzpicture}[overlay,remember picture]
+
+		%%%%%%%%%%%%%%%%%%%% Background color %%%%%%%%%%%%%%%%%%%%
+		\fill[yellow!5!white]
 		(current page.south west) rectangle (current page.north east);
-		
-		% Rectangles
+
+		%%%%%%%%%%%%%%%%%%%% Geometric Shapes %%%%%%%%%%%%%%%%%%%%
+
 		\shade[
-		left color=Dandelion, 
-		right color=Dandelion!40,
-		transform canvas ={rotate around ={45:($(current page.north west)+(0,-6)$)}}] 
+		left color=Goldenrod,
+		right color=Goldenrod!40,
+		transform canvas ={rotate around ={45:($(current page.north west)+(0,-6)$)}}]
 		($(current page.north west)+(0,-6)$) rectangle ++(9,1.5);
-		
+
 		\shade[
 		left color=lightgray,
 		right color=lightgray!50,
 		rounded corners=0.75cm,
 		transform canvas ={rotate around ={45:($(current page.north west)+(.5,-10)$)}}]
 		($(current page.north west)+(0.5,-10)$) rectangle ++(15,1.5);
-		
+
 		\shade[
 		left color=lightgray,
 		rounded corners=0.3cm,
-		transform canvas ={rotate around ={45:($(current page.north west)+(.5,-10)$)}}] ($(current page.north west)+(1.5,-9.55)$) rectangle ++(7,.6);
-		
+		transform canvas ={rotate around ={45:($(current page.north west)+(.5,-10)$)}}]
+		($(current page.north west)+(1.5,-9.55)$) rectangle ++(7,.6);
+
 		\shade[
-		left color=orange!80,
-		right color=orange!60,
+		left color=orange!85!yellow,
+		right color=yellow!75!orange,
 		rounded corners=0.4cm,
 		transform canvas ={rotate around ={45:($(current page.north)+(-1.5,-3)$)}}]
 		($(current page.north)+(-1.5,-3)$) rectangle ++(9,0.8);
-		
+
 		\shade[
-		left color=red!80,
-		right color=red!80,
+		left color=red!80!black,
+		right color=red!75!orange,
 		rounded corners=0.9cm,
-		transform canvas ={rotate around ={45:($(current page.north)+(-3,-8)$)}}] ($(current page.north)+(-3,-8)$) rectangle ++(15,1.8);
-		
+		transform canvas ={rotate around ={45:($(current page.north)+(-3,-8)$)}}]
+		($(current page.north)+(-3,-8)$) rectangle ++(15,1.8);
+
 		\shade[
-		left color=orange,
-		right color=Dandelion,
+		left color=red!80!black,
+		right color=Goldenrod,
 		rounded corners=0.9cm,
 		transform canvas ={rotate around ={45:($(current page.north west)+(4,-15.5)$)}}]
 		($(current page.north west)+(4,-15.5)$) rectangle ++(30,1.8);
-		
+
 		\shade[
-		left color=RoyalBlue,
-		right color=Emerald,
+		left color=red!75!orange,
+		right color=yellow!85!orange,
 		rounded corners=0.75cm,
 		transform canvas ={rotate around ={45:($(current page.north west)+(13,-10)$)}}]
 		($(current page.north west)+(13,-10)$) rectangle ++(15,1.5);
-		
+
 		\shade[
 		left color=lightgray,
 		rounded corners=0.3cm,
 		transform canvas ={rotate around ={45:($(current page.north west)+(18,-8)$)}}]
 		($(current page.north west)+(18,-8)$) rectangle ++(15,0.6);
-		
+
 		\shade[
 		left color=lightgray,
 		rounded corners=0.4cm,
 		transform canvas ={rotate around ={45:($(current page.north west)+(19,-5.65)$)}}]
 		($(current page.north west)+(19,-5.65)$) rectangle ++(15,0.8);
-		
+
 		\shade[
-		left color=OrangeRed,
-		right color=red!80,
+		left color=red!85!black,
+		right color=orange!85!yellow,
 		rounded corners=0.6cm,
-		transform canvas ={rotate around ={45:($(current page.north west)+(20,-9)$)}}] 
+		transform canvas ={rotate around ={45:($(current page.north west)+(20,-9)$)}}]
 		($(current page.north west)+(20,-9)$) rectangle ++(14,1.2);
-		
-		% Year
-		\draw[ultra thick,gray]
-		($(current page.center)+(5,2)$) -- ++(0,-3cm) 
+
+		%%%%%%%%%%%%%%%%%%%% Year %%%%%%%%%%%%%%%%%%%%
+		\draw[ultra thick,red!75!black]
+		($(current page.center)+(5,2)$) -- ++(0,-3cm)
 		node[
 		midway,
 		left=0.25cm,
@@ -832,25 +851,28 @@
 		black!75
 		]
 		{
-			{\fontsize{25}{30} \selectfont \bf  Vizsga\\[10pt] Jegyzet}
-		} 
+			{\fontsize{25}{30} \selectfont \bf Vizsga\\[10pt] Jegyzet}
+		}
 		node[
 		midway,
 		right=0.25cm,
 		text width=6cm,
 		align=left,
-		orange]
+		red!75!black]
 		{
 			{\fontsize{72}{86.4} \selectfont #4}
 		};
-		
-		% Title
-		\node[align=center] at ($(current page.center)+(0,-5)$) 
+
+		%%%%%%%%%%%%%%%%%%%% Title %%%%%%%%%%%%%%%%%%%%
+		\node[align=center] at ($(current page.center)+(0,-5)$)
 		{
 			{\fontsize{60}{72} \selectfont {{#1}}} \\[1cm]
-			{\fontsize{16}{19.2} \selectfont \textcolor{orange}{ \bf #2}}\\[3pt]
-			#3};
-\end{tikzpicture}
+			{\fontsize{16}{19.2} \selectfont
+			\textcolor{red!75!black}{\bf #2}}\\[3pt]
+			#3
+		};
+
+	\end{tikzpicture}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -858,7 +880,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage{tikz}
-\definecolor{doc}{RGB}{0,60,110}
+\definecolor{doc}{RGB}{250,0,0}
 \usepackage{titletoc}
 \contentsmargin{0cm}
 \titlecontents{chapter}[3.7pc]
