@@ -1,0 +1,44 @@
+\documentclass{report}
+
+\usepackage[magyar]{babel}
+\renewcommand{\contentsname}{Tartalomjegyzék}
+\renewcommand{\chaptername}{Tétel}
+\addto\captionsmagyar{ \renewcommand{\chaptername}{Tétel} }
+
+\input{preamble}
+\input{macros}
+\input{letterfonts}
+
+
+\title{\Huge{\bfseries{Anal Jegyzet}\\ \hspace{4cm}-- N K}}
+\author{\huge{ - SM - }}
+\date{2026}
+
+ 
+\begin{document}
+ 
+\thispagestyle{empty}
+\mytitleb{Analízis fizikusoknak}{Tanár: Nagy Katalin}{Jegyezetelte: Sándor Mátyás}{2026}
+\newpage
+
+\pdfbookmark[section]{\contentsname}{toc}
+\tableofcontents
+\pagebreak
+
+\include{1.tex}
+\include{2.tex}
+\include{3.tex}
+\include{4.tex}
+\include{5.tex}
+\include{6.tex}
+\include{7.tex}
+\include{8.tex}
+\include{9.tex}
+\include{10.tex}
+\include{11.tex}
+\include{12.tex}
+\include{13.tex}
+\include{14.tex}
+
+
+\end{document}

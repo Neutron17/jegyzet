@@ -1,0 +1,123 @@
+\chapter{}
+\section{Halmazelmélet}
+
+\dfn{Halmaz, halmaz eleme} {
+	A halmaz és annak eleme alapfogalmak.
+}
+\jel{}{A halmazokat (vastag) nagy nyomtatott betűkkel jelöljük. Pl.: $\mb A$}
+\jel{}{$x\in\mb A$: x eleme $\mb A$-nak}
+
+\dfn{Részhalmaz} {
+	$\mb X \subseteq \mb A \iff \forall x\in\mb X: x\in \mb A$
+}
+
+\dfn{ZFC-axiómák}{
+	\begin{enumerate}
+		\item Üreshalmaz-axióma:
+			$$\exists \mb \emptyset \forall x: x\notin \emptyset$$
+		\item Meghatározottsági-axióma: $\forall \mb A\forall \mb B$
+			$$\forall x(x\in \mb A \iff x\in \mb B)\implies \mb A=\mb B$$
+			Avagy két halmaz akkor és csak akkor egyenlő, ha elemeik megegyeznek
+		\item Páraxióma:$\forall \mb A \forall \mb B$
+			$$\exists C,\forall X\in C: (X = \mb A \lor X = \mb B)$$
+			Avagy létezik $\{\mb A, \mb B\}$
+		\item Unió-axióma:\\
+			Minden halmazrendszernek van unióhalmaza.
+		\item Hatványhalmaz-axióma: $\forall \mb X$
+			$$\exists \mathcal{P}(\mb X): \forall p\in \mathcal{P}(\mb X): p\subseteq \mb X$$
+		\item Elkülönítési-axióma:
+
+	\end{enumerate}
+}
+
+\dfn{Valódi részhalmaz} {
+	$\mb X \subset \mb A \iff \forall x\in\mb X: x\in \mb A\land \mb X\neq\mb A$
+}
+\dfn{Unió} {
+	$$A\cap B := \{x \big| x\in A \lor x\in B\}$$
+}
+\dfn{Metszet} {
+	$$A\cup B := \{x \big| x\in A \land x\in B\}$$
+}
+\dfn{Különbség} {
+	$$A \backslash B := \{x \big| x\in A \land x\notin B\}$$
+}
+\dfn{Komplementer} {
+	$$\bar A = A^{C} = \{x \big| x\notin A\}$$
+}
+\thm{}{
+	\begin{enumerate}
+		\item 
+			$\cap$ disztibútív $\cup$-ra
+		\item 
+			$\cup$ disztibútív $\cap$-re
+	\end{enumerate}
+}
+\thm{De-Morgan azonosságok} {
+	\begin{enumerate}
+		\item 
+			$$(A \cup B)^C = A^C \cap B^C$$
+		\item 
+			$$(A \cap B)^C = A^C \cup B^C$$
+	\end{enumerate}
+}
+
+\dfn{Rendezett pár} {
+	$$(a, b) := \{\{ a\}, \{a,b\}\}$$
+}
+\begin{claim}{$a\in A, b\in B$}{}
+	$$(a,b) \in \mathcal{P}(\mathcal{P}(A\cup B)) $$
+\end{claim}
+\dfn{Descartes-szorzat} {
+	$$A\times B := \{(a,b)\in \mathcal{P}(\mathcal{P}(A\cup B))\big| a\in A, b\in B\}$$
+}
+
+\section{Relációk, függvények}
+
+\dfn{Reláció} {
+	$R$ reláció $A$ és $B$ között, ha $R\subseteq A\times B$
+}
+\dfn{} {
+	Legyen $R \subseteq A\times B$ reláció. $R$ reláció
+	\begin{enumerate}
+		\item \textbf{értelmezési tartománya}:\\
+			$$\operatorname{Dom} R := \{x\in A\big| \exists y\in B: (x,y)\in R\}$$
+		\item \textbf{értékkészlete}:\\
+			$$\operatorname{Ran} R := \{y\in B\big| \exists x\in A: (x,y)\in R\}$$
+		\item \textbf{inverze}:\\
+			$$R^{-1} := \{(y,x)\in B\times A\big| (x,y)\in R\}$$
+		\item \textbf{megszorítása/leszűkítése} $H\subseteq A$ halmazra:
+			$$R\big|_H := R \cap (H\times B)$$
+	\end{enumerate}
+}
+
+\dfn{Identitásreláció}{
+	$$id_X := \{(x,x)\in X\times X \big| x\in X\}$$
+}
+\dfn{Függvény} {
+	$f\subseteq A\times B$ reláció függvény, ha $\forall (a,b) \in f: \forall x\in A: (x,b)\in f \implies x=a$
+}
+\jel{} {
+	Legyen $f\subseteq A\times B$ függvény($f: A\to B$), ekkor $(a,b)\in f$-t így jelöljük:
+	$$f(a) = b$$
+}
+\dfn{} {
+	Legyen $f: A\to B$ függvény. $f$ függvény
+	\begin{enumerate}
+		\item \textbf{injektív}:\\
+			$$\forall a\in A: \exists b\in B: f(a)=b$$
+		\item \textbf{szürjektív}:\\
+			$$\forall b\in B: \exists a\in A: f(a)=b$$
+		\item \textbf{bijektív}, ha \textit{injektív} és \textit{szürjektív}.
+	\end{enumerate}
+}
+
+\section{Kombinatorika}
+
+\thm{Binomiális-tétel} {
+	$$(a+b)^n = \sum_{k=0}^n {n\choose k} a^{n-k} b^k$$
+}
+\thm{Bernoulli-egyenlőtlenség} {
+	$$(1+x)^n \geq nx+1$$
+}
+
