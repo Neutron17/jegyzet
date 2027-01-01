@@ -1,13 +1,111 @@
 \chapter{Vektortér}
 
-\section{Definíciók}
-
-\dfn{Vektortér}{
+\dfn{Vektortér}{ \label{dfn:vektter}
 	Legyen $(K, +, \top)$ test (\ref{dfn:test}).\\
 	$(V, K, \bot)$ vektortér $K$ felett, ha
 	\begin{enumerate}
 		\item $(V, \bot)$ Ábel-csoport (\ref{dfn:abelcsop})
 		\item $\top$ disztribútív $\bot$-ra
+		\item A skalárral való szorzás \textbf{kompatibilis}:\\
+			$\forall v\in V, \mu,\eta\in K$
+			$$\mu \top (\eta \top v) = (\mu \top \eta)\top v$$
 	\end{enumerate}
 }
+
+\thm{Cauchy-Schwarz-Bunykovszkij-egyenlőtlenség} {
+	$\forall a,b\in \KK^n$
+	$$|\langle a,b\rangle| \leq \|a\|\cdot\|b\|$$
+	\pf{Bizonyítás}{ 
+
+		Einstein-jelölés (ismétlődő indexek szummázása)
+		\begin{align*}
+			|\langle a,b\rangle| &\leq \|a\|\cdot\|b\|\\
+			0&\leq \|a\|^2\|b\|^2 - |\langle a,b\rangle|^2
+		\end{align*}
+		Mivel:
+		$$|\langle a,b\rangle|^2 = \langle a,b\rangle \overline{\langle a,b\rangle}=\langle a,b\rangle\langle b,a\rangle = \overline a_i b_i \overline b_j a_j$$
+		\begin{align*}
+			0&\leq \overline a_i a_i \overline b_j b_j - \overline a_i b_i \overline b_j a_j\\
+			0&\leq \overline{a_i b_j} (a_i b_j - b_i a_j) = -\overline{a_i b_j} (b_i a_j - a_i b_j)
+		\end{align*}
+		Átindexelve és összeadva
+		\begin{align*}
+			0&\leq \overline{a_i b_j} (a_i b_j - b_i a_j) -\overline{a_j b_i} (b_j a_i - a_j b_i)\\
+			0&\leq (a_i b_j - b_i a_j)(\overline{a_i b_j - b_i a_j})\\
+			0&\leq |a_i b_j - b_i a_j|^2
+		\end{align*}
+	}
+}
+
+\dfn{Norma} { \label{dfn:norm}
+	$V$ ($K$ test feletti) vektortér felett $\norm: V\to\RR_{0}^+$ norma, ha $\norm$:
+	\begin{enumerate}
+		\item \textbf{pozitív-definit:}\\
+			$\forall v\in V$
+			$$\|v\|>0 \land (\|v\|=0\iff v=0)$$
+		\item 
+			$\forall v\in V, \forall \lambda\in K$
+			$$\|\lambda v\| = |\lambda|\|v\|$$
+		\item \textbf{Háromszög egyenlőtlenség}:\\
+			$\forall x,y\in V$
+			$$\|x+y\|\leq\|x\|+\|y\|$$
+	\end{enumerate}
+}
+\dfn{Normált tér}{
+	$(V, \norm)$ normált tér, ahol $V$ vektortér (\ref{dfn:vektter}) és $\norm$ norma (\ref{dfn:norm})
+}
+
+\dfn{$p$-norma}{
+	Legyen $x\in\KK^n$ és $p>1$ ekkor
+	$$\|x\|_p := \sqrt[p]{\sum_{k=1}^n |x_k|^p}$$
+	-t $p$-normának nevezzük.
+}
+\thm{Minkowski-egyenlőtlenség}{
+	$$\|x+y\|_p \leq \|x\|_p+\|y\|_p$$
+}
+\thm{$\|x\|_p$ norma}{}
+
+\dfn{Végtelen-norma}{
+	$\|x\|_\infty := \max\{|x_1|,|x_2|,\dots |x_n|\}$
+}
+\thm{$\inorm$ norma}{}
+
+\thm{ $\lim_{p\to\infty} \|x\|_p = \|x\|_\infty$ }{
+	\pf{Bizonyítás}{
+		Rendőr-elvvel.\\
+		$x\in\KK^n$
+		\begin{enumerate}
+			\item $x=0$:\\
+				$$\|x\|_\infty = 0$$
+				$$\|x\|_p = \sqrt[p]{0} = 0$$
+				$$\lim_{p\to\infty}\|x\|_p = \lim_{p\to\infty}\sqrt[p]{0} = \lim_{p\to\infty}0 = 0 = \|x\|_\infty$$
+			\item $x\neq 0$:\\
+				Legyen $M := \|x\|_\infty$\\
+				$$M\neq 0 \iff M>0$$
+				\begin{enumerate}
+					\item \textbf{alsó korlát}:
+						$$\exists j\in\{1,\dots , n\}: |x_j| = M$$
+						$$|x_j|^p = M^p \leq \sum_{k=1}^n |x_k|^p$$
+						$t\to t^{1/p}$ szig. mon. nő ($p \geq 1$)
+						$$M \leq \sqrt[p]{\sum_{k=1}^n |x_k|^p}$$
+					\item \textbf{felső korlát}:
+						$$\sum_{k=1}^n |x_k|^p \leq \sum_{k=1}^n M^p = n M^p$$
+						$$\sqrt[p]{\sum_{k=1}^n |x_k|^p} \leq \sqrt[p]{n} M$$
+					\item \textbf{Rendőr-elv}:\\
+						Mivel $\lim_{p\to\infty} M = M$\\
+						és $\lim_{p\to\infty} \sqrt[p]{n} M = M$\\
+						rendőr-elv alapján: 
+						$$\lim_{p\to\infty} \|x\|_p = \|x\|_\infty$$
+				\end{enumerate}
+		\end{enumerate}
+	}
+}
+
+\thm{Standard norma} {
+	A \textbf{skaláris szorzásból származó norma} norma:
+	$$\|x\|:=\sqrt{\langle x, x\rangle}$$
+
+}
+
+
 
